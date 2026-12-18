@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QueueFlow - Customer</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header>
+    <h1>QueueFlow</h1>
+    <p>Smart Queue Management System</p>
+</header>
+
+<main>
+    <h2>Customer Dashboard</h2>
+    <p>Get your token and avoid long queues.</p>
+
+    <div class="dashboard">
+        <div class="card">
+            <h3>Now Serving</h3>
+            <h2 id="current-token">--</h2>
+        </div>
+
+        <div class="card">
+            <h3>People Waiting</h3>
+            <h2 id="waiting-count">0</h2>
+        </div>
+
+        <div class="card">
+            <h3>Estimated Wait</h3>
+            <h2 id="wait-time">0 min</h2>
+        </div>
+    </div>
+
+    <div class="actions">
+        <button id="generate-token">Generate Token</button>
+    </div>
+
+    <p id="message"></p>
+</main>
+
+<footer>
+    <p>QueueFlow | Customer Portal</p>
+</footer>
+
+<script src="/static/customer.js"></script>
+
+</body>
+</html>

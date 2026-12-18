@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>QueueFlow - Admin</title>
+
+    <meta name="csrf-token"
+          content="{{ session.get('csrf_token', '') }}">
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>QueueFlow Admin</h1>
+    <p>Queue Management Control Panel</p>
+</header>
+
+<main>
+
+    <h2>Admin Dashboard</h2>
+
+    <form action="/logout" method="POST">
+
+        <input type="hidden" name="csrf_token"
+               value="{{ session.get('csrf_token', '') }}">
+
+        <button type="submit" style="background: #dc2626;">
+            Logout
+        </button>
+
+    </form>
+
+    <p>Manage customers, tokens and services.</p>
+
+    <div class="dashboard">
+
+        <div class="card">
+            <h3>Now Serving</h3>
+            <h2 id="current-token">--</h2>
+        </div>
+
+        <div class="card">
+            <h3>People Waiting</h3>
+            <h2 id="waiting-count">0</h2>
+        </div>
+
+        <div class="card">
+            <h3>Estimated Wait</h3>
+            <h2 id="wait-time">0 min</h2>
+        </div>
+
+    </div>
+
+    <div class="actions">
+
+        <button id="generate-token">
+            Generate Token
+        </button>
+
+        <button id="next-token">
+            Call Next
+        </button>
+
+        <button id="complete-token">
+            Complete Service
+        </button>
+
+        <button id="reset-queue" type="button">
+            Reset Queue
+        </button>
+
+    </div>
+
+    <p id="message"></p>
+
+    <section class="statistics">
+
+        <h2>Queue Statistics</h2>
+
+        <div class="dashboard">
+
+            <div class="card">
+                <h3>Total Tokens</h3>
+                <h2 id="total-tokens">0</h2>
+            </div>
+
+            <div class="card">
+                <h3>Completed Services</h3>
+                <h2 id="completed-tokens">0</h2>
+            </div>
+
+            <div class="card">
+                <h3>Completion Rate</h3>
+                <h2 id="completion-rate">0%</h2>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="history">
+
+        <h2>Queue History</h2>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Token Number</th>
+                    <th>Status</th>
+                    <th>Created At (UTC)</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="history-body"></tbody>
+
+        </table>
+
+        <div class="pagination">
+
+            <button id="prev-page" type="button">
+                Previous
+            </button>
+
+            <span id="page-info">Page 1</span>
+
+            <button id="next-page" type="button">
+                Next
+            </button>
+
+        </div>
+
+    </section>
+
+    <a href="/">Open Customer Portal</a>
+
+</main>
+
+<footer>
+    <p>QueueFlow | Administration Portal</p>
+</footer>
+
+<script src="/static/script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,306 @@
+/* QueueFlow - Global Design */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+/* Header */
+
+header {
+    background: linear-gradient(135deg, #0f172a, #1e40af);
+    color: white;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 32px;
+}
+
+header p {
+    margin: 8px 0 0;
+    color: #cbd5e1;
+}
+
+/* Main Layout */
+
+main {
+    max-width: 1200px;
+    margin: auto;
+    padding: 30px 20px;
+}
+
+main h2 {
+    color: #0f172a;
+}
+
+main p {
+    color: #64748b;
+}
+
+/* Dashboard Cards */
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin: 25px 0;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    border-top: 4px solid #2563eb;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+    text-align: center;
+    transition: transform 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+}
+
+.card h3 {
+    color: #64748b;
+    font-size: 15px;
+    margin: 0;
+}
+
+.card h2 {
+    font-size: 32px;
+    color: #1e40af;
+    margin: 15px 0 0;
+}
+
+/* Buttons */
+
+button {
+    border: none;
+    border-radius: 8px;
+    padding: 12px 22px;
+    color: white;
+    background: #2563eb;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+#generate-token {
+    background: #2563eb;
+}
+
+#next-token {
+    background: #059669;
+}
+
+#complete-token {
+    background: #7c3aed;
+}
+
+#reset-queue,
+.cancel-btn {
+    background: #dc2626;
+}
+
+.cancel-btn {
+    padding: 7px 14px;
+    font-size: 12px;
+}
+
+/* Messages */
+
+#message {
+    text-align: center;
+    font-weight: bold;
+    font-size: 16px;
+    min-height: 24px;
+}
+
+/* Statistics */
+
+.statistics {
+    margin-top: 35px;
+}
+
+.statistics .card {
+    border-top-color: #059669;
+}
+
+/* History */
+
+.history {
+    background: white;
+    padding: 25px;
+    margin-top: 30px;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th {
+    background: #0f172a;
+    color: white;
+    text-align: left;
+    padding: 14px;
+}
+
+td {
+    padding: 14px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+tbody tr:hover {
+    background: #eff6ff;
+}
+
+/* Pagination */
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin-top: 25px;
+}
+
+#page-info {
+    font-weight: 600;
+}
+
+/* Login Page */
+
+.login-container {
+    max-width: 420px;
+    margin: 40px auto;
+    padding: 35px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+}
+
+.login-container h2,
+.login-container p {
+    text-align: center;
+}
+
+.login-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.login-container label {
+    font-weight: 600;
+}
+
+.login-container input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.login-container input:focus {
+    outline: 2px solid #2563eb;
+}
+
+.login-container a {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.login-container .login-error {
+    background: #fee2e2;
+    color: #dc2626;
+    padding: 12px;
+    border-radius: 8px;
+}
+
+/* Links */
+
+a {
+    display: inline-block;
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 600;
+    margin-top: 20px;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Footer */
+
+footer {
+    background: #0f172a;
+    color: #cbd5e1;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+/* Mobile Responsive Design */
+
+@media (max-width: 768px) {
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .actions {
+        flex-direction: column;
+    }
+
+    .history {
+        padding: 15px;
+    }
+
+    .pagination {
+        gap: 10px;
+    }
+
+    th, td {
+        padding: 10px;
+        font-size: 13px;
+    }
+}

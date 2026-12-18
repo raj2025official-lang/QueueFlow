@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QueueFlow - Admin Login</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>QueueFlow</h1>
+    <p>Secure Administration Portal</p>
+</header>
+
+<main>
+
+    <div class="login-container">
+
+        <h2>Admin Login</h2>
+        <p>Enter your credentials to continue.</p>
+
+        {% if error %}
+            <p class="login-error">{{ error }}</p>
+        {% endif %}
+
+        <form method="POST" action="/login">
+
+            <input type="hidden" name="csrf_token"
+                   value="{{ csrf_token }}">
+
+            <label for="username">Username</label>
+
+            <input type="text"
+                   id="username"
+                   name="username"
+                   placeholder="Enter username"
+                   autocomplete="username"
+                   required>
+
+            <label for="password">Password</label>
+
+            <input type="password"
+                   id="password"
+                   name="password"
+                   placeholder="Enter password"
+                   autocomplete="current-password"
+                   required>
+
+            <button type="submit">Login</button>
+
+        </form>
+
+        <a href="/">Return to Customer Portal</a>
+
+    </div>
+
+</main>
+
+<footer>
+    <p>QueueFlow | Secure Admin Access</p>
+</footer>
+
+</body>
+</html>
